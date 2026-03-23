@@ -1,0 +1,26 @@
+name: 'PR Quiz'
+description: 'Quiz developers on their PR changes using AI'
+branding:
+  icon: 'help-circle'
+  color: 'purple'
+inputs:
+  anthropic-api-key:
+    description: 'Anthropic API key'
+    required: true
+  model:
+    description: 'Claude model to use'
+    default: 'claude-sonnet-4-6-20250514'
+  passing-score:
+    description: 'Minimum score to pass (out of 10)'
+    default: '7'
+runs:
+  using: 'composite'
+  steps:
+    - name: Run quiz
+      shell: bash
+      env:
+        ANTHROPIC_API_KEY: ${{ inputs.anthropic-api-key }}
+        QUIZ_MODEL: ${{ inputs.model }}
+        QUIZ_PASSING_SCORE: ${{ inputs.passing-score }}
+        GH_TOKEN: ${{ github.token }}
+      run: ${{ github.action_path }}/quiz.sh

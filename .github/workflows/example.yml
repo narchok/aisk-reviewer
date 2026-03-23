@@ -1,0 +1,23 @@
+# Example workflow — copy this to your repo's .github/workflows/quiz.yml
+name: PR Quiz
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: read
+  pull-requests: write
+  statuses: write
+
+jobs:
+  quiz:
+    if: |
+      startsWith(github.event.comment.body, '/quiz-answer') ||
+      startsWith(github.event.comment.body, '/quiz')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: your-org/vibecode-questions@main
+        with:
+          anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
+          # model: claude-sonnet-4-6-20250514  # optional
+          # passing-score: 7                    # optional
